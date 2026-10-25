@@ -1,12 +1,9 @@
 class_name Jugador
 extends CharacterBody2D
 
-# --- Señales de Sistema y Puntuación ---
 signal puntos_obtenidos(cantidad: int)
 signal jugador_murio()
 
-# --- Constantes de Desplazamiento Visual (Grid 256x240) ---
-# OFFSET_X ajustado a 50px para centrar 6 columnas de 26px (156px jugables)
 const OFFSET_X: int = 50
 const OFFSET_Y: int = 32
 
@@ -16,17 +13,12 @@ var _grid_y: int = 5
 var _cargas_extintor: int = 0
 var _esta_vivo: bool = true
 
-# --- Configuración Visual y del Escenario ---
-# Ancho de casilla corregido a 26px (alto se mantiene en 32px)
 @export var tamano_celda: Vector2 = Vector2(26, 32)
 @export var escenario: Node
 
-# --- Atributos de Salud y Estamina ---
 @export var salud_oxigeno: float = 100.0
 @export var estamina: float = 100.0
 
-
-# --- Constructor e Inicialización ---
 func _init(start_x: int = 2, start_y: int = 5) -> void:
 	_grid_x = start_x
 	_grid_y = start_y
@@ -46,8 +38,6 @@ func _process(_delta: float) -> void:
 		return
 	_procesar_entrada()
 
-
-## Captura las pulsaciones de teclado en el fotograma exacto
 func _procesar_entrada() -> void:
 	if Input.is_action_just_pressed("ui_up"):
 		mover(0, -1)
@@ -66,7 +56,6 @@ func mover(delta_x: int, delta_y: int, p_escenario: Object = null) -> void:
 	var nuevo_x: int = _grid_x + delta_x
 	var nuevo_y: int = _grid_y + delta_y
 	
-	# Permite exactamente 6 columnas (0 a 5) y 7 filas (0 a 6)
 	if nuevo_x < 0 or nuevo_x > 5 or nuevo_y < 0 or nuevo_y > 6:
 		return
 	
@@ -86,7 +75,6 @@ func actualizar_posicion_pantalla() -> void:
 	if objetivo_escenario != null and objetivo_escenario.has_method("grid_a_pixel"):
 		position = objetivo_escenario.grid_a_pixel(_grid_x, _grid_y)
 	else:
-		# Centrado exacto: Offset_X (50px) + (Columna * 26px) + 13px
 		position = Vector2(
 			OFFSET_X + (_grid_x * tamano_celda.x) + (tamano_celda.x / 2.0),
 			OFFSET_Y + (_grid_y * tamano_celda.y) + (tamano_celda.y / 2.0)
@@ -105,14 +93,10 @@ func usarExtintor(fuego_objetivo: Object) -> bool:
 		
 	return false
 
-
-## Recoge cargas para el extintor de incendios
 func recogerExtintor(cargas: int) -> void:
 	if _esta_vivo and cargas > 0:
 		_cargas_extintor += cargas
 
-
-## Aplica daño al jugador reduciendo la barra de salud/oxígeno
 func recibir_dano(cantidad: float) -> void:
 	if not _esta_vivo:
 		return
@@ -136,8 +120,6 @@ func recolectar_extintor_escenario(extintor: ObjetoAntifuego) -> void:
 	if cargas_recolectadas > 0:
 		recogerExtintor(cargas_recolectadas)
 
-
-# --- Getters y Setters Requeridos por el UML ---
 
 func getGridX() -> int:
 	return _grid_x
