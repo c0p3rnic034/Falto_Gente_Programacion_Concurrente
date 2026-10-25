@@ -7,7 +7,6 @@ signal jugador_murio()
 const OFFSET_X: int = 50
 const OFFSET_Y: int = 32
 
-# --- Atributos Base UML ---
 var _grid_x: int = 2
 var _grid_y: int = 5
 var _cargas_extintor: int = 0
@@ -31,8 +30,6 @@ func _ready() -> void:
 		escenario = get_tree().current_scene
 	actualizar_posicion_pantalla()
 
-
-# --- Bucle de Actualización e Input ---
 func _process(_delta: float) -> void:
 	if not _esta_vivo:
 		return
