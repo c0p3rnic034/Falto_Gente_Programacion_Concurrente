@@ -22,9 +22,10 @@ public class ObjetoAntifuego{
     }
 
     public void alInteractuar(Jugador j){
-        if(j!=null &&!recolectado && cargasOtorgadas>0){
+        if(j!=null && !recolectado && cargasOtorgadas>0 && j.getEstaVivo()){
             int puntosGanados=calcularPuntos();
             j.recogerExtintor(cargasOtorgadas);
+            j.setPuntosObtenidos(j.getPuntosObtenidos()+puntosGanados);
             recolectado=true;
         }
     }
@@ -36,7 +37,7 @@ public class ObjetoAntifuego{
     public String EstadoObjeto(){
         if(cargasOtorgadas==3){
             return "Extintor lleno.";
-        }else if(cargasOtorgadas==2){
+        }else if(cargasOtorgadas>0){
             return "Extintor en uso.";
         }else{
             return "Extintor vacío.";
