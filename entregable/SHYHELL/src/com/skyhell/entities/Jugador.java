@@ -2,6 +2,7 @@ package com.skyhell.entities;
 
 import com.skyhell.world.Escenario;
 import com.skyhell.entities.*;
+import com.skyhell.items.ObjetoAntifuego;
  
 public class Jugador {
     public static final int OFFSET_X = 50;

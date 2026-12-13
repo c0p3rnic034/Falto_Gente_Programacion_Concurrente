@@ -76,12 +76,29 @@ public class ObjetoAntifuego{
         }
     }
 
-    public int getGridX(){return gridX;}
-    public int getGridY(){return gridY;}
-    public boolean isRecolectado(){return recolectado;}
-    public void setGridX(int dx){gridX=dx;}
-    public void setGridY(int dy){gridY=dy;}
-    public void setRecolectado(boolean rec){this.recolectado=rec;}
+    public int getGridX(){
+        return gridX;
+    }
+
+    public int getGridY(){
+        return gridY;
+    }
+
+    public boolean isRecolectado(){
+        return recolectado;
+    }
+
+    public void setGridX(int dx){
+        gridX=dx;
+    }
+
+    public void setGridY(int dy){
+        gridY=dy;
+    }
+
+    public void setRecolectado(boolean rec){
+        this.recolectado=rec;
+    }
     
     
 }
