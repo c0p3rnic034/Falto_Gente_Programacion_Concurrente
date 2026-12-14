@@ -1,7 +1,0 @@
-{
-    "java.project.sourcePaths": [
-        "src",
-        "recursos"
-    ],
-    "java.project.outputPath": "bin"
-}
